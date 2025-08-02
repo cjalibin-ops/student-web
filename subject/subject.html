@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Inventory System</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!--sweetalert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/pop.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="top-bar">
+          <h1>Wellcome To Subject Information</h1>
+          <button type="submit" class="back"><a href="../index.html">Back</a></button>
+        </div>
+
+        <section class="inventory-section">
+          <h2>Insert New Subject</h2>
+          <button type="submit" onclick="openPopup()" class="open">
+            Insert New
+          </button>
+
+          <form class="inventory-form">
+            <div class="form-row">
+              <label class="form">Subject_ID :</label>
+              <input
+                type="number"
+                id="SubjectID"
+                placeholder="SubjectID"
+                required
+              />
+              <label class="form">Subject :</label>
+              <input
+                type="text"
+                id="Sub_Subject"
+                placeholder="Subject"
+                required
+              />
+              <label class="form">Description :</label>
+              <input type="text" id="Sub_Description" placeholder="Description" required />
+            </div>
+
+              <label class="form">TeacherID :</label>
+              <input class="forms" type="text" id="TeacherID" placeholder="TeacherID" required />
+
+            <div class="form-actions">
+              <button onclick="updateSubject()" type="submit" class="add-btn">
+                Update
+              </button>
+              <button onclick="deleteSubject()" type="button" class="reset-btn">
+                delete
+              </button>
+              <button onclick="clearMainForm()" type="button" class="ref-btn">
+                Refresh
+              </button>
+            </div>
+          </form>
+
+          <h3 class="h3">Subject List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject ID</th>
+            <th>Subject</th>
+            <th>Description</th>
+            <th>TeacherID</th>
+          </tr>
+        </thead>
+        <tbody id="subjectsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <form class="popup" id="popup">
+      <h3 class="new">INSERT NEW SUBJECT</h3>
+      <label class="Student">Subject_ID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="subjectID"
+        placeholder="Enter SubjectID"
+        required
+      />
+      <label class="Student">Subject :</label>
+      <input
+        class="texts"
+        type="text"
+        id="sub_subject"
+        placeholder="Enter a Subject"
+        required
+      />
+      <label class="Student">Description :</label>
+      <input
+        class="texts"
+        type="text"
+        id="sub_description"
+        placeholder="Enten Description"
+        required
+      />
+      <label class="Student">StudentID :</label>
+      <input
+        class="texts"
+        type="text"
+        id="teacherID"
+        placeholder="Enter TeacherID"
+        required
+      />
+      <div class="buttonss">
+        <button type="button" class="btns" id="myClose" onclick="closePopup()">
+          Close
+        </button>
+        <button type="button" class="btns" id="myInput" onclick="addSubject()">
+          Add New Subject
+        </button>
+      </div>
+    </form>
+    <script src="script/FrontEnd.js"></script>
+  </body>
+</html>

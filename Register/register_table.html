@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style/table.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script/login.js"></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <ul>
+        <h2 class="logo">Student System</h2>
+        <h3>MAIN CATEGORY</h3>
+        <li class="#"><a href="../index.html">Home</a></li>
+        <li class="#"><a href="#">About Us</a></li>
+
+        <h3>APPEARANCE</h3>
+        <li class="active"><a href="">Student record</a></li>
+        <li class="#">
+          <a href="../subject/subject_table.html">Subjects list</a>
+        </li>
+        <li class="#">
+          <a href="../teacher/teacher_table.html">Teachers list</a>
+        </li>
+        <li class="#">
+          <a href="../guardian/guardian_table.html">Guardian list</a>
+        </li>
+        <li class="#"><a href="../login/login_table.html">User Login</a></li>
+        <li><a href="#" onclick="confirmLogout(event)">Logout</a></li>
+      </ul>
+    </div>
+    <div class="main">
+      <div class="header"></div>
+      <h3 class="h3">Student List</h3>
+      <table id="studentTable" border="1">
+        <thead>
+          <tr>
+            <th>StudentID</th>
+            <th>LastName</th>
+            <th>FirstName</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <script src="script/table.js"></script>
+  </body>
+</html>

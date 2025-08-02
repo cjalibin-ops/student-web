@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!--sweetalert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/pop.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="top-bar">
+          <h1>Wellcome To Teacher Information</h1>
+          <button type="submit" class="back"><a href="../index.html">Back</a></button>  
+        </div>
+
+        <section class="inventory-section">
+          <h2>Insert New Teacher</h2>
+          <button type="submit" onclick="openPopup()" class="open">
+            Insert New
+          </button>
+
+          <form class="inventory-form">
+            <div class="form-row">
+              <label class="form">Teacher_ID :</label>
+              <input
+                type="text"
+                id="TeacherID"
+                placeholder="TeacherID"
+                required
+              />
+              <label class="form">LastName :</label>
+              <input
+                type="text"
+                id="Teach_LastName"
+                placeholder="LastName"
+                required
+              />
+              <label class="form">FirstName :</label>
+              <input
+                type="text"
+                id="Teach_FirstName"
+                placeholder="FirstName"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label class="form">MiddleName :</label>
+              <input
+                type="text"
+                id="Teach_MiddleName"
+                placeholder="MiddleName"
+                required
+              />
+              <label class="form">Number:</label>
+              <input
+                type="text"
+                id="Teach_Number"
+                placeholder="Contact Number"
+                required
+              />
+              <label class="form">Degree :</label>
+              <input
+                type="text"
+                id="Teach_Degree"
+                placeholder="Master Degree"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label class="form">SubjectID :</label>
+              <input
+                type="number"
+                id="SubjectID"
+                placeholder="SubjectID"
+                required
+              />
+              <label class="form">StudentID :</label>
+              <input
+                type="number"
+                id="StudentID"
+                placeholder="StudentID"
+                required
+              />
+              <label class="form">GuardianID :</label>
+              <input
+                type="number"
+                id="GuardianID"
+                placeholder="GuardianID"
+                required
+              />
+            </div>
+
+            <div class="form-actions">
+              <button onclick="updateTeacher()" type="submit" class="add-btn">
+                Update
+              </button>
+              <button onclick="deleteTeacher()" type="button" class="reset-btn">
+                delete
+              </button>
+              <button onclick="loadTeachers()" type="button" class="ref-btn">
+                Refresh
+              </button>
+            </div>
+            <h3 class="h3">Teacher List</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>TeacherID</th>
+                <th>LastName</th>
+                <th>FirstName</th>
+                <th>MiddleName</th>
+                <th>ContactNumber</th>
+                <th>Master Degree</th>
+                <th>SubjectID</th>
+                <th>StudentID</th>
+                <th>GuardianID</th>
+              </tr>
+            </thead>
+            <tbody id="teachersTable" class="tbody"></tbody>
+          </table>
+          </form>
+        </section>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <form class="popup" id="popup">
+      <h3 class="new">INSERT NEW TEACHER</h3>
+      <label class="Student">TeacherID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="teacherID"
+        placeholder="Enter TeacherID"
+        required
+      />
+      <label class="Student">Last Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="teach_lastName"
+        placeholder="Enter Last Name"
+        required
+      />
+      <label class="Student">First Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="teach_firstName"
+        placeholder="Enter First Name"
+        required
+      />
+      <label class="Student">Middle Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="teach_middleName"
+        placeholder="Enter Middle Name"
+        required
+      />
+      <label class="Student">Contact Number :</label>
+      <input
+        class="texts"
+        type="number"
+        id="teach_num"
+        placeholder="Enter Contact Number"
+        required
+      />
+
+      <label class="Student">Master Degree :</label>
+      <input
+        class="texts"
+        type="text"
+        id="teach_degree"
+        placeholder="Enter Master Degree"
+        required
+      />  
+      <label class="Student">SubjectID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="subjectID"
+        placeholder="Enter SubjectID"
+        required
+      />  
+      <label class="Student">StudentID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="studentID"
+        placeholder="Enter StudentID"
+        required
+      />
+      <label class="Student">GuardianID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="guardianID"
+        placeholder="GuardianID"
+        required
+      />
+      <div class="buttonss">
+        <button type="button" class="btns" id="myClose" onclick="closePopup()">
+          Close
+        </button>
+        <button type="button" class="btns" id="myInput" onclick="addTeacher()">
+          Insert New Teacher
+        </button>
+      </div>
+    </form>
+<script src="script/FrontEnd.js"></script>
+  </body>
+</html>

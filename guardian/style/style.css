@@ -1,0 +1,251 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #fff;
+}
+
+header {
+  background-color: #f5fdfa;
+  padding: 10px 20px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: 7px auto;
+  padding: 0 15px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back {
+  background-color: #dc3545;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.back a {
+  text-decoration: none;
+  color: white;
+}
+
+.tabs {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.inventory-section {
+  margin-top: -10px;
+}
+
+.open {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.inventory-form {
+  margin-bottom: 30px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-row .form {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+input[type="text"],
+input[type="number"] {
+  flex: 1;
+  padding: 10px;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 10px;
+}
+
+.forms {
+  flex: 1;
+  padding: 8px;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 160px;
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.add-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reset-btn {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ref-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/*pop*/
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+  width: 350px;
+  height: 350px;
+}
+
+.new {
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 0%;
+}
+
+.Student {
+  display: inline-block;
+  width: 150px;
+  margin: 10px 0 10px;
+}
+
+.texts {
+  border: 1px solid black;
+  color: black;
+  padding: 5px;
+  margin-top: 3px;
+}
+.text {
+  margin-bottom: 3px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup .btns {
+  display: block;
+  width: 60%;
+  margin: 5px 0;
+  padding: 8px;
+  margin-top: 15px;
+}
+
+.popup .buttonss {
+  display: flex;
+  gap: 10px;
+}
+.popup .buttonss .btns {
+  flex: 1;
+  background-color: #0917dd;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.btns {
+  padding: 10px;
+  width: 25%;
+  border-radius: 10px;
+  margin-left: 380px;
+  background: #0917dd;
+  font-size: 16px;
+  box-shadow: 0 0 10px #0917dd;
+  color: black;
+  border: none;
+  transition: 0.2s;
+}
+
+.btns:hover {
+  color: black;
+  box-shadow: none;
+  border: 3px solid #0917dd;
+}
+
+table {
+  width: 1150px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-left: -120px;
+}
+
+thead th,
+tbody td {
+  padding: 8px;
+  border: 3px solid #ddd;
+  text-align: center;
+  font-size: 14px;
+}
+
+tbody {
+  display: block;
+  max-height: 300px;
+  width: 1166px;
+  overflow-y: auto;
+}
+
+thead,
+tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}

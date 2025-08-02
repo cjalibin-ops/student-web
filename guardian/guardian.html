@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Inventory System</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!--sweetalert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/pop.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="top-bar">
+          <h1>Wellcome To Guardian Information</h1>
+          <button type="submit" class="back">
+            <a href="../index.html">Back</a>
+          </button>
+        </div>
+
+        <section class="inventory-section">
+          <h2>Insert New Guardian</h2>
+          <button type="submit" onclick="openPopup()" class="open">
+            Insert New
+          </button>
+
+          <form class="inventory-form">
+            <div class="form-row">
+              <label class="form">Guardian_ID :</label>
+              <input
+                type="text"
+                id="GuardianID"
+                placeholder="StudentID"
+                required
+              />
+              <label class="form">FullName :</label>
+              <input
+                type="text"
+                id="Guar_FullName"
+                placeholder="Full Name"
+                required
+              />
+              <label class="form">Relationship :</label>
+              <input
+                type="text"
+                id="Guar_Relationship"
+                placeholder="FirstName"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label class="form">Address :</label>
+              <input
+                class="forms"
+                type="text"
+                id="Guar_Address"
+                placeholder="Address"
+                required
+              />
+              <label class="form">Age :</label>
+              <input
+                class="forms"
+                type="number"
+                id="Guar_Age"
+                placeholder="Age"
+                required
+              />
+              <label class="form">birthday :</label>
+              <input
+                class="forms"
+                type="date"
+                id="Guar_Birthday"
+                placeholder="Birthday"
+                required
+              />
+            </div>
+            <label class="form">Contact Number :</label>
+            <input
+              class="forms"
+              type="text"
+              id="Guar_Contactnum"
+              placeholder="Contact Number"
+              required
+            />
+            <div class="form-actions">
+              <button onclick="updateGuardian()" type="submit" class="add-btn">
+                Update
+              </button>
+              <button
+                onclick="deleteGuardian()"
+                type="button"
+                class="reset-btn"
+              >
+                delete
+              </button>
+              <button
+                onclick="clearGuardianMainForm()"
+                type="button"
+                class="ref-btn"
+              >
+                Refresh
+              </button>
+            </div>
+          </form>
+
+          <table>
+            <thead>
+              <tr>
+                <th>GuardianID</th>
+                <th>FullName</th>
+                <th>Relationship</th>
+                <th>Address</th>
+                <th>ContactNumber</th>
+                <th>Birthday</th>
+                <th>Age</th>
+              </tr>
+            </thead>
+            <tbody id="Guardian_Infomation"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <form class="popup" id="popup">
+      <h3 class="new">INSERT NEW GUARDIAN</h3>
+      <label class="Student">Guardian_ID :</label>
+      <input
+        class="texts"
+        type="text"
+        id="guardianID"
+        placeholder="Enter studentID"
+        required
+      />
+      <label class="Student">Full Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="guar_fullName"
+        placeholder="Enter Full Name"
+        required
+      />
+      <label class="Student" for="Relationship">Relationship</label>
+      <select class="texts" id="guar_relationship">
+        <option value="#"></option>
+        <option value="Father/Mother">Father/Mother</option>
+        <option value="GrandMother">GrandMother</option>
+        <option value="GrandFather">GrandFather</option>
+        <option value="Uncle">Uncle</option>
+        <option value="	Aunti">Aunti</option>
+      </select>
+      <label class="Student">Address :</label>
+      <input
+        class="texts"
+        type="text"
+        id="guar_address"
+        placeholder="Enter Address"
+        required
+      />
+      <label class="Student">Contact Number :</label>
+      <input
+        class="texts"
+        type="number"
+        id="guar_contactnum"
+        placeholder="Enter Contact Number"
+        required
+      />
+      <label class="Student">birthday :</label>
+      <input
+        class="texts"
+        type="date"
+        id="guar_birthday"
+        placeholder="Enter birthday"
+        required
+      />
+
+      <label class="Student">Age :</label>
+      <input
+        class="texts"
+        type="number"
+        id="guar_age"
+        placeholder="Enter Age"
+        required
+      />
+      <div class="buttonss">
+        <button type="button" class="btns" id="myClose" onclick="closePopup()">
+          Close
+        </button>
+        <button type="button" class="btns" id="myInput" onclick="addGuardian()">
+          insert New Guardian
+        </button>
+      </div>
+    </form>
+    <script src="script/FrontEnd.js"></script>
+  </body>
+</html>

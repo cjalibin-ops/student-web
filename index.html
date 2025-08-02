@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <ul>
+        <h2 class="logo">Student System</h2>
+        <h3>MAIN CATEGORY</h3>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+
+        <h3>APPEARANCE</h3>
+        <li>
+          <a href="Register/register_table.html">Student record</a>
+        </li>
+        <li>
+          <a href="subject/subject_table.html">Subjects list</a>
+        </li>
+        <li>
+          <a href="teacher/teacher_table.html">Teachers list</a>
+        </li>
+        <li>
+          <a href="guardian/guardian_table.html">Guardian list</a>
+        </li>
+        <li><a href="login/login_table.html">User Login</a></li>
+        <li><a href="#" onclick="confirmLogout(event)">Logout</a></li>
+      </ul>
+    </div>
+
+    <div class="main">
+      <div class="header">
+        <h1>Dashboard</h1>
+      </div>
+
+      <div class="cards">
+        <div class="card blue">
+          <span id="register_List"></span>
+          <a href="Register/register.html">Student Register</a>
+        </div>
+        <div class="card red">
+          <span id="Subject_List"></span>
+          <a href="subject/subject.html">Subjects</a>
+        </div>
+        <div class="card orange">
+          <span id="Total_classes_List"></span>
+          <a href="guardian/guardian.html">Guardian</a>
+        </div>
+        <div class="card green">
+          <span id="Teacher_List"></span>
+          <a href="teacher/teacher.html">Teacher</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      function confirmLogout(event) {
+        event.preventDefault(); // Prevent default navigation
+
+        Swal.fire({
+          title: "Are you sure?",
+          text: "You are about to log out.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#3085d6",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Yes, logout",
+          cancelButtonText: "No, stay here",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            // Optional: show a success message before redirect
+            Swal.fire({
+              title: "Logged out!",
+              text: "You have been logged out successfully.",
+              icon: "success",
+              timer: 1500,
+              showConfirmButton: false,
+            }).then(() => {
+              window.location.href = "login/login.html"; // Redirect
+            });
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

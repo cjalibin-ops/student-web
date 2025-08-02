@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Inventory System</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!--sweetalert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/pop.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="top-bar">
+          <h1>Wellcome To Student Information</h1>
+          <button type="submit" class="back">
+            <a href="../index.html">Back</a>
+          </button>
+        </div>
+
+        <section class="inventory-section">
+          <h2>Insert New Student</h2>
+          <button type="submit" onclick="openPopup()" class="open">
+            Insert New
+          </button>
+
+          <form class="inventory-form">
+            <div class="form-row">
+              <label class="Student" for="StudenID">Student_ID :</label>
+              <input
+                type="number"
+                id="StudentID"
+                placeholder="StudentID"
+                required
+              />
+              <label class="Student" for="Stud_LRN">LRN Number :</label>
+              <input type="number" id="Stud_LRN" placeholder="LRN" required />
+              <label class="Student">LastName :</label>
+              <input
+                type="text"
+                id="Stud_LastName"
+                placeholder="LastName"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label class="Student" for="FirstName">FirstName :</label>
+              <input
+                type="text"
+                id="Stud_FirstName"
+                placeholder="FirstName"
+                required
+              />
+              <label class="Student" for="MiddleName">MiddleName :</label>
+              <input
+                type="text"
+                id="Stud_MiddleName"
+                placeholder="MiddleName"
+                required
+              />
+              <label class="Student" for="Sex">Sex :</label>
+              <input type="text" id="Stud_Sex" placeholder="sex" required />
+            </div>
+
+            <div class="form-row">
+              <label class="Student" for="Birth_Place">Birth Place : </label>
+              <input
+                type="text"
+                id="Stud_Birth_Place"
+                placeholder="Birth Place"
+                required
+              />
+              <label class="Student" for="Address">Address : </label>
+              <input
+                type="text"
+                id="Stud_Address"
+                placeholder="Address"
+                required
+              />
+              <label class="Student" for="Section">Section : </label>
+              <input
+                type="text"
+                id="Stud_Section"
+                placeholder="Section"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label class="Student" for="Course">Strand :</label>
+              <input
+                type="text"
+                id="Stud_Strand"
+                placeholder="Course"
+                required
+              />
+              <label class="Student" for="Birthday"> Birthday :</label>
+              <input
+                class="inputs"
+                type="date"
+                id="Stud_Birthday"
+                placeholder="Birthday"
+                required
+              />
+              <label class="Student" for="Age">Age :</label>
+              <input
+                class="inputs"
+                type="number"
+                id="Stud_Age"
+                placeholder="Age"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label class="Student" for="age">GuardianID :</label>
+              <input
+                type="number"
+                id="GuardianID"
+                placeholder="Enter GuardianID"
+                required
+              />
+              <label class="Student" for="age">SubjectID :</label>
+              <input
+                type="number"
+                id="SubjectID"
+                placeholder="Enter SubjectID"
+                required
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="button" onclick="updateStudent()" class="add-btn">
+                Update
+              </button>
+
+              <button onclick="deleteStudent()" type="button" class="reset-btn">
+                delete
+              </button>
+              <button onclick="loadStudents()" type="button" class="ref-btn">
+                Refresh
+              </button>
+            </div>
+            <h2>Student List</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>StudentID</th>
+                  <th>StudentLRN</th>
+                  <th>LastName</th>
+                  <th>FirstName</th>
+                  <th>MiddleName</th>
+                  <th>BirthPlace</th>
+                  <th>Address</th>
+                  <th>Sex</th>
+                  <th>Section</th>
+                  <th>Course</th>
+                  <th>Birthday</th>
+                  <th>Age</th>
+                  <th>GuardianID</th>
+                  <th>SubjectID</th>
+                </tr>
+              </thead>
+              <tbody id="Student_Information"></tbody>
+            </table>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <form class="popup" id="popup">
+      <h3 class="new">INSERT NEW STUDENT</h3>
+      <label class="Student" for="studentID">student_ID :</label>
+      <input class="texts" type="number" id="studentID" required />
+      <label class="Student" for="stud_lrn">LRN Number :</label>
+      <input type="number" id="stud_lrn" required />
+      <label class="Student" for="lastName">Last Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="stud_lastName"
+        placeholder="Enter Last Name"
+        required
+      />
+      <label class="Student" for="firstName">First Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="stud_firstName"
+        placeholder="Enter First Name"
+        required
+      />
+      <label class="Student" for="middlename">Middle Name :</label>
+      <input
+        class="texts"
+        type="text"
+        id="stud_middleName"
+        placeholder="Enter Middle Name"
+        required
+      />
+      <label class="Student" for="sex">Sex :</label>
+      <label
+        ><input type="radio" id="stud_male" name="sex" value="Male" />
+        Male</label
+      >
+      <label
+        ><input type="radio" id="stud_female" name="sex" value="Female" />
+        Female</label
+      >
+
+      <label class="Student" for="birth_place">Birth Place : </label>
+      <input
+        type="text"
+        id="stud_birth_Place"
+        placeholder="Birth Place"
+        required
+      />
+      <label class="Student" for="address">Address : </label>
+      <input type="text" id="stud_address" placeholder="Address" required />
+
+      <label class="Student" for="select">Section : </label>
+      <input
+        class="texts"
+        type="text"
+        id="stud_section"
+        placeholder="Enter section"
+        required
+      />
+      <label class="Student" for="Strand">Strand</label>
+      <select class="texts" id="stud_strand">
+        <option>--Select--</option>
+        <option value="STEM">STEM</option>
+        <option value="HUMMS">HUMMS</option>
+        <option value="ABM">ABM</option>
+        <option value="GAS">GAS</option>
+        <option value="	TVL">TVL</option>
+      </select>
+      <label class="Student" for="birthday">Birthday :</label>
+      <input
+        class="texts"
+        type="date"
+        id="stud_birthday"
+        placeholder="Enter birthday"
+        required
+      />
+      <label class="Student" for="age">Age :</label>
+      <input
+        class="texts"
+        type="number"
+        id="stud_age"
+        placeholder="Enter Age"
+        required
+      />
+      <label class="Student" for="Guardain">GuardianID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="guardianID"
+        placeholder="Enter GuardianID"
+        required
+      />
+      <label class="Student" for="Subject">SubjectID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="subjectID"
+        placeholder="Enter SubjectID"
+        required
+      />
+
+      <div class="buttonss">
+        <button type="button" class="btns" id="myClose" onclick="closePopup()">
+          Close
+        </button>
+        <button type="button" class="btns" id="myInput" onclick="addStudent()">
+          Add New
+        </button>
+      </div>
+    </form>
+    <script src="script/FrontEnd.js"></script>
+  </body>
+</html>

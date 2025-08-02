@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!--sweetalert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/pop.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-left">Online Management System</div>
+        <ul class="nav-right">
+          <li><a class="active" href="#">Home</a></li>
+          <li><a class="#" href="#">Logout</a></li>
+          <li><a class="#" href="#">Register</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="top-bar">
+          <h1>Online Ordering System</h1>
+          <button type="button" class="clear-all">Clear All</button>
+        </div>
+
+        <div>
+          <ul class="tabs">
+            <li class="tab"><a href="../Products/index.html">Products</a></li>
+            <li class="tab">
+              <a href="../orders/orders.html">Orders</a>
+            </li>
+            <li class="tab active"><a href="#">Order Details</a></li>
+          </ul>
+        </div>
+
+        <section class="inventory-section">
+          <h2>Order Details</h2>
+          <button type="submit" onclick="openPopup()" class="clear-inventory">
+            Insert
+          </button>
+
+          <form class="inventory-form">
+            <div class="form-row">
+              <label class="form">Order_Detail_ID :</label>
+              <input
+                type="number"
+                id="Order_DID"
+                placeholder="Order_Detail_ID"
+              />
+              <label class="form">OrderID :</label>
+              <input type="number" id="OrderID" placeholder="OrderID" />
+            </div>
+            <div class="form-row">
+              <label class="form">ProductID :</label>
+              <input type="number" id="ProductID" placeholder="ProductID" />
+              <label class="form">Quantity :</label>
+              <input type="text" id="Quantity" placeholder="Quantity" />
+              <label class="form">Price :</label>
+              <input type="number" id="Price" placeholder="Price" />
+            </div>
+            <div class="form-actions">
+              <button onclick="" type="submit" class="add-btn">Update</button>
+              <button onclick="" type="button" class="reset-btn">delete</button>
+            </div>
+          </form>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Order_Detail_ID</th>
+                <th>OrderID</th>
+                <th>ProductID</th>
+                <th>Quality</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="invetorySystem"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+    <div class="overlay" id="overlay" onclick="closePopup()"></div>
+    <form class="popup" id="popup">
+      <h3 class="new">INSERT NEW ORDER DETAILS</h3>
+      <label class="Student">Order_Detail_ID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="myorder_DID"
+        placeholder="Order_Detail_ID"
+      />
+      <label class="Student">OrderID :</label>
+      <input class="texts" type="number" id="myorderID" placeholder="OrderID" />
+      <label class="Student">ProductID :</label>
+      <input
+        class="texts"
+        type="number"
+        id="myproductID"
+        placeholder="ProductID"
+      />
+      <label class="Student">Quantity :</label>
+      <input class="texts" type="text" id="myquantity" placeholder="Quantity" />
+      <label class="Student">Price :</label>
+      <input class="texts" type="number" id="myprice" placeholder="Price" />
+
+      <div class="buttonss">
+        <button type="button" class="btns" id="myClose" onclick="closePopup()">
+          Close
+        </button>
+        <button type="button" class="btns" id="myInput" onclick="addStudent()">
+          Insert New
+        </button>
+      </div>
+    </form>
+  </body>
+</html>
